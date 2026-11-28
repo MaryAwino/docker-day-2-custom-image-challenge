@@ -3,6 +3,9 @@
 
 ## Project Overview
 
+🌐 **Live Demo:** [View My Website](https://maryawino.github.io/docker-day-2-custom-image-challenge/)
+
+
 This project demonstrates how to create a custom Docker image using a Dockerfile and deploy a simple personal website using an Apache web server running inside a Docker container.
 
 The website introduces me and highlights my journey as a Cloud Engineer and aspiring DevOps Engineer.
@@ -121,10 +124,6 @@ Open a terminal in the project directory and run:
 
 ```bash
 sudo docker build -t mary-first-website .
-```
-
-### Start the Container
-
 ```bash
 sudo docker run -d -p 8080:80 --name mary-website-container mary-first-website
 ```
