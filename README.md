@@ -110,7 +110,6 @@ Changes made to files on the host computer do not automatically update an existi
 To apply these changes, I needed to rebuild the image and recreate the container.
 
 
-
 ## How to Run the Project
 
 ### Prerequisites
@@ -124,6 +123,10 @@ Open a terminal in the project directory and run:
 
 ```bash
 sudo docker build -t mary-first-website .
+```
+
+### Run the Container
+
 ```bash
 sudo docker run -d -p 8080:80 --name mary-website-container mary-first-website
 ```
