@@ -4,8 +4,6 @@
 ## Project Overview
 
 🌐 **Live Demo:** [View My Website](https://maryawino.github.io/docker-day-2-custom-image-challenge/)
-
-
 This project demonstrates how to create a custom Docker image using a Dockerfile and deploy a simple personal website using an Apache web server running inside a Docker container.
 
 The website introduces me and highlights my journey as a Cloud Engineer and aspiring DevOps Engineer.
@@ -110,6 +108,7 @@ Changes made to files on the host computer do not automatically update an existi
 To apply these changes, I needed to rebuild the image and recreate the container.
 
 
+
 ## How to Run the Project
 
 ### Prerequisites
@@ -125,7 +124,7 @@ Open a terminal in the project directory and run:
 sudo docker build -t mary-first-website .
 ```
 
-### Run the Container
+### Start the Container
 
 ```bash
 sudo docker run -d -p 8080:80 --name mary-website-container mary-first-website
@@ -198,5 +197,144 @@ I also gained hands-on experience with Docker commands for managing images and c
 
 This project is another step in my journey towards becoming a DevOps Engineer.
 
-**Author:** Mary Awino  
+**Author:** Mary Awino
 **Challenge:** KUZA DEV — Day 2: Build Your Own Whale 🐳
+
+
+
+---
+
+# Day 3: Docker Volumes and Live Website Editing 🐳
+
+## Challenge Overview
+
+For Day 3 of the KUZA DEV 7 Days of Docker Challenge, I explored Docker storage and persistence, focusing on bind mounts and live website editing.
+
+I reused my Day 2 Apache website project to investigate how changes made to files on my host computer can be reflected inside a running Docker container.
+
+## Learning Objectives
+
+Through this exercise, I learned how to:
+
+- Understand Docker volumes and bind mounts.
+- Explain the difference between Dockerfile COPY and bind mounts.
+- Mount a local project directory into a running container.
+- Use `$(pwd)` to reference the current working directory.
+- Identify Apache's default document root.
+- Edit website content without rebuilding a Docker image.
+- Inspect container mounts using `docker inspect`.
+- List Docker-managed volumes.
+- Safely stop and remove a container while preserving host files.
+
+## Running Apache with a Bind Mount
+
+I used the official Apache image:
+
+`httpd:2.4`
+
+Command:
+
+```bash
+sudo docker run -d \
+  --name mary-volume-website \
+  -p 8080:80 \
+  -v "$(pwd):/usr/local/apache2/htdocs/" \
+  httpd:2.4
+```
+
+### Command Explanation
+
+- `-d`: Runs the container in the background.
+- `--name`: Gives the container a recognizable name.
+- `-p 8080:80`: Maps host port 8080 to container port 80.
+- `-v`: Creates a bind mount.
+- `$(pwd)`: Supplies the current host directory.
+- `/usr/local/apache2/htdocs/`: Apache's document root.
+- `httpd:2.4`: Uses the official Apache image.
+
+## Live Website Editing Experiment
+
+After starting the container, I modified my local `index.html` file in VS Code.
+
+I added a Day 3 challenge message and refreshed the website at:
+
+`http://localhost:8080`
+
+### Observation
+
+The updated content appeared immediately without rebuilding the Docker image or restarting the container.
+
+This worked because Apache was accessing the HTML file through the bind-mounted project directory.
+
+## Inspecting the Bind Mount
+
+Command:
+
+```bash
+sudo docker inspect mary-volume-website
+```
+
+The inspection confirmed:
+
+- Type: `bind`
+- Source: `/mnt/c/Users/user/OneDrive/Desktop/docker-day-2-custom-image-challenge`
+- Destination: `/usr/local/apache2/htdocs`
+- Read/Write: `true`
+
+This verified that my local project directory was connected to Apache's document root.
+
+## Listing Docker Volumes
+
+Command:
+
+```bash
+sudo docker volume ls
+```
+
+The output showed two existing Docker-managed volumes:
+
+- `mtaasmart_data`
+- `mtaasmart_data_v2`
+
+These belong to my separate MtaaSmart AI project.
+
+The Day 3 website did not appear in the volume list because it used a bind mount rather than a named Docker volume.
+
+## Cleanup and Data Persistence
+
+I stopped and removed the Day 3 Apache container:
+
+```bash
+sudo docker stop mary-volume-website
+sudo docker rm mary-volume-website
+```
+
+I then checked my project directory using:
+
+```bash
+ls
+```
+
+All project files remained available after the container was removed.
+
+This demonstrated that files stored on the host computer through a bind mount remain available independently of the container lifecycle.
+
+## Day 3 Screenshots
+
+The following screenshots document the practical exercise:
+
+1. `screenshots/01-website-before-edit.png`
+2. `screenshots/02-website-after-edit.png`
+3. `screenshots/03-docker-inspect-bind-mount.png`
+4. `screenshots/04-docker-volume-list.png`
+5. `screenshots/05-docker-cleanup-verification.png`
+
+## Day 3 Key Takeaways
+
+I learned that Docker bind mounts are particularly useful during development because they allow local files to be edited and reflected in a running container without rebuilding an image.
+
+I also learned that Docker-managed volumes and bind mounts provide different approaches to persistent storage.
+
+Most importantly, I understood that removing a container does not automatically remove files stored on the host computer.
+
+**Challenge:** KUZA DEV — 7 Days of Docker Challenge, Day 3
